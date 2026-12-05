@@ -1,0 +1,52 @@
+[
+  {
+    "id": "manage",
+    "role": "manager",
+    "estate": "east"
+  },
+  {
+    "id": "counter",
+    "role": "clerk",
+    "estate": "east"
+  },
+  {
+    "id": "review",
+    "role": "reviewer",
+    "estate": "east"
+  },
+  {
+    "id": "cash",
+    "role": "cashier",
+    "estate": "east"
+  },
+  {
+    "id": "alice",
+    "role": "resident",
+    "estate": "east"
+  },
+  {
+    "id": "bob",
+    "role": "resident",
+    "estate": "east"
+  },
+  {
+    "id": "chen",
+    "role": "resident",
+    "estate": "east"
+  },
+  {
+    "id": "deng",
+    "role": "resident",
+    "estate": "east"
+  },
+  {
+    "id": "west",
+    "role": "manager",
+    "estate": "west"
+  },
+  {
+    "id": "wei",
+    "role": "resident",
+    "estate": "west"
+  }
+]
