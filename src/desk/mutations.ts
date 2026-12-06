@@ -2,7 +2,7 @@ import type {Book} from '../foundation/book.js';
 import type {Action,Person} from '../foundation/types.js';
 import {RuleError} from '../foundation/values.js';
 import {configureEstate,registerUnit,takeTitle,changeAvailability} from '../registry/holdings.js';
-import {cast,closeVote,openVote,withdrawVote} from '../governance/voting.js';
+import {cast,closeVote,openVote,withdrawVote,registerProxyGrant,revokeProxy,registerClaim,adjudicateClaim} from '../governance/voting.js';
 import {acceptTerms,closeTerms,endTerms,offerTerms} from '../billing/installments.js';
 import {queueReminder,readReminder,withdrawReminder} from './reminders.js';
 import {markReceived} from '../governance/notices.js';
@@ -48,6 +48,25 @@ export function actions(book:Book,ctx:Action,name:string,raw:unknown,people:Read
     case 'proposal-withdraw': {
       const result=withdrawVote(book,ctx,raw);
       return {subject:result.proposal.id,result,history:{reason:result.reason}};
+    }
+    case 'proxy-grant': {
+      const result=registerProxyGrant(book,ctx,raw,people);
+      return {subject:result.proposal,result,history:{grant:result.id,holder:result.holder,grantee:result.grantee,units:result.units}};
+    }
+    case 'proxy-revoke': {
+      const result=revokeProxy(book,ctx,raw);
+      return {subject:result.grant.proposal,result,
+        history:{grant:result.grant.id,revokedAt:result.grant.revokedAt,claim:result.claim?.id??null}};
+    }
+    case 'proxy-claim': {
+      const result=registerClaim(book,ctx,raw);
+      return {subject:result.claim.proposal,result,history:{claim:result.claim.id,grant:result.claim.grant,
+        occurredAt:result.claim.occurredAt,receivedAt:result.claim.receivedAt}};
+    }
+    case 'proxy-adjudicate': {
+      const result=adjudicateClaim(book,ctx,raw);
+      return {subject:result.claim.proposal,result,history:{claim:result.claim.id,decision:result.claim.state,
+        flipped:result.review.flipped,tariff:result.tariffChange?.tariff.id??null}};
     }
     case 'notice-receive': {
       const result=markReceived(book,ctx,raw);

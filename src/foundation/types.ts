@@ -64,14 +64,74 @@ export interface Proposal {
   confirmedBy:string|null;
   completedAt:number|null;
 }
+export type BallotSource='self'|'proxy';
 export interface Ballot {
   id:string;
   proposal:string;
   voter:string;
+  holder:string;
+  grantee:string|null;
+  grant:string|null;
   choice:Decision;
   at:number;
   count:number;
   evidence:string|null;
+  source:BallotSource;
+  scope:string[];
+}
+export interface ProxyGrant {
+  id:string;
+  estate:string;
+  proposal:string;
+  holder:string;
+  grantee:string;
+  units:string[];
+  starts:number;
+  ends:number;
+  grantedAt:number;
+  recordedAt:number;
+  evidence:string;
+  revokedAt:number|null;
+  revokeRecordedAt:number|null;
+  revokeEvidence:string|null;
+}
+export type ClaimState='pending'|'accepted'|'rejected';
+export interface ProxyClaim {
+  id:string;
+  estate:string;
+  proposal:string;
+  grant:string;
+  recordedBy:string;
+  occurredAt:number;
+  receivedAt:number;
+  evidence:string;
+  state:ClaimState;
+  decidedAt:number|null;
+  decidedBy:string|null;
+  basis:string|null;
+}
+export interface TallySnapshot {
+  electors:number;
+  totalArea:number;
+  attended:number;
+  attendedArea:number;
+  approves:number;
+  approvedArea:number;
+  rejects:number;
+  abstains:number;
+  quorum:boolean;
+  approval:boolean;
+  confirmed:boolean;
+}
+export interface BallotReview {
+  id:string;
+  estate:string;
+  proposal:string;
+  closedAt:number;
+  original:TallySnapshot;
+  recomputed:TallySnapshot|null;
+  flipped:boolean;
+  settledAt:number|null;
 }
 export interface Tariff {
   id:string;
@@ -81,6 +141,7 @@ export interface Tariff {
   homeRate:number;
   shopRate:number;
   announcedAt:number;
+  rescindedAt:number|null;
 }
 export interface Notice {
   id:string;
@@ -311,6 +372,9 @@ export interface Models {
   tenures:Tenure;
   proposals:Proposal;
   ballots:Ballot;
+  proxyGrants:ProxyGrant;
+  proxyClaims:ProxyClaim;
+  ballotReviews:BallotReview;
   tariffs:Tariff;
   notices:Notice;
   invoices:Invoice;

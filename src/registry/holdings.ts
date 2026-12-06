@@ -39,7 +39,7 @@ export function configureEstate(book:Book,ctx:Action,raw:unknown) {
   insist(estate.firstMonth<=monthAt(ctx.at),'estate-month','首期开账月份晚于今天',400);
   book.insert('estates',estate,estate.id);
   book.insert('tariffs',{id:estate.id+'-base',estate:estate.id,after:estate.firstMonth,proposal:null,
-    homeRate:estate.homeRate,shopRate:estate.shopRate,announcedAt:ctx.at},estate.id);
+    homeRate:estate.homeRate,shopRate:estate.shopRate,announcedAt:ctx.at,rescindedAt:null},estate.id);
   return estate;
 }
 

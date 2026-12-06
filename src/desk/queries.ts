@@ -3,7 +3,7 @@ import type {Action} from '../foundation/types.js';
 import {id,insist,month,monthAt,nextMonth,queryInt,select,sum} from '../foundation/values.js';
 import {currentTenure,permit,rosterOverview,scoped} from '../registry/holdings.js';
 import {coverage,readNotices} from '../governance/notices.js';
-import {proposalView,tariffFor} from '../governance/voting.js';
+import {proposalView,reviewView,tariffFor} from '../governance/voting.js';
 import {billFor,billingRuns,previewInvoices} from '../billing/issuance.js';
 import {arrangements,schedule} from '../billing/installments.js';
 import {mailbox,reminderDesk} from './reminders.js';
@@ -110,6 +110,7 @@ export function query(book:Book,ctx:Action,route:string[],params:URLSearchParams
   const now=ctx.at;
   if (route.length===2) {
     if (name==='proposal') return proposalView(book,ctx,arg);
+    if (name==='proposal-review') return reviewView(book,ctx,id(arg,'复核记录'));
     if (name==='notice-coverage') return coverage(book,ctx.actor,arg);
     if (name==='invoice') return residentBill(book,billFor(book,ctx,arg),now);
     if (name==='issue') {
